@@ -459,15 +459,15 @@ function renderMonth(year, month, dayInfo, todayISO){
     const cell = document.createElement('div');
     let cls = 'day';
     if(info.period) cls += ' period';
+    else if(info.periodPredicted) cls += ' period-predicted';
     else if(info.fertile) cls += ' fertile';
     else if(info.fertilePossible) cls += ' fertile-possible';
-    else if(info.periodPredicted) cls += ' period-predicted';
     if(info.ovulation) cls += ' ovulation';
     if(iso === todayISO) cls += ' today';
     if(log[iso]) cls += ' logged';
     cell.className = cls;
     cell.textContent = d;
-    cell.title = iso + (info.ovulation ? ' · 배란 추정일' : info.period ? ' · 생리 기간' : info.fertile ? ' · 가임기(유력)' : info.fertilePossible ? ' · 가임기(가능 범위)' : info.periodPredicted ? ' · 생리 예상일(유력)' : '');
+    cell.title = iso + (info.ovulation ? ' · 배란 추정일' : info.period ? ' · 생리 기간' : info.periodPredicted ? ' · 생리 예상일(유력)' : info.fertile ? ' · 가임기(유력)' : info.fertilePossible ? ' · 가임기(가능 범위)' : '');
     cell.onclick = () => toggleLog(iso);
     grid.appendChild(cell);
   }
